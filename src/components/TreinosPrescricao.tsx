@@ -63,15 +63,92 @@ interface TreinosPrescricaoProps {
 const MODALIDADES = ['Musculação', 'Natação', 'Corrida', 'Ciclismo', 'Funcional', 'CrossFit', 'Pilates', 'Outro'];
 const NIVEIS = ['INICIANTE', 'INTERMEDIÁRIO', 'AVANÇADO'];
 
-// Configuração dos filtros de modalidade com ícones
+// Configuração dos filtros de modalidade com ícones e cores
 const MODALITY_FILTERS = [
-  { key: 'all', label: 'Todos', icon: Activity },
-  { key: 'Musculação', label: 'Musculação', icon: Dumbbell },
-  { key: 'Natação', label: 'Natação', icon: Waves },
-  { key: 'Corrida', label: 'Corrida / Caminhada', icon: Flame },
-  { key: 'Ciclismo', label: 'Ciclismo', icon: Bike },
-  { key: 'Funcional', label: 'Treino Funcional / Cross', icon: Zap },
-  { key: 'other', label: 'Outras Atividades', icon: PersonStanding },
+  {
+    key: 'all',
+    label: 'Todos',
+    icon: Activity,
+    border: 'border-emerald-200',
+    activeBg: 'bg-emerald-50/90',
+    activeBorder: 'border-emerald-600',
+    iconBg: 'bg-emerald-100/70',
+    iconColor: 'text-emerald-700',
+    pillBg: 'bg-emerald-100',
+    pillText: 'text-emerald-800',
+  },
+  {
+    key: 'Musculação',
+    label: 'Musculação',
+    icon: Dumbbell,
+    border: 'border-blue-200/80',
+    activeBg: 'bg-blue-50/90',
+    activeBorder: 'border-blue-500',
+    iconBg: 'bg-blue-50',
+    iconColor: 'text-blue-600',
+    pillBg: 'bg-blue-100/80',
+    pillText: 'text-blue-700',
+  },
+  {
+    key: 'Natação',
+    label: 'Natação',
+    icon: Waves,
+    border: 'border-cyan-200/80',
+    activeBg: 'bg-cyan-50/90',
+    activeBorder: 'border-cyan-500',
+    iconBg: 'bg-cyan-50',
+    iconColor: 'text-cyan-600',
+    pillBg: 'bg-cyan-100/80',
+    pillText: 'text-cyan-700',
+  },
+  {
+    key: 'Corrida',
+    label: 'Corrida',
+    icon: Flame,
+    border: 'border-orange-200/80',
+    activeBg: 'bg-orange-50/90',
+    activeBorder: 'border-orange-500',
+    iconBg: 'bg-orange-50',
+    iconColor: 'text-orange-500',
+    pillBg: 'bg-orange-100/80',
+    pillText: 'text-orange-700',
+  },
+  {
+    key: 'Ciclismo',
+    label: 'Ciclismo',
+    icon: Bike,
+    border: 'border-purple-200/80',
+    activeBg: 'bg-purple-50/90',
+    activeBorder: 'border-purple-500',
+    iconBg: 'bg-purple-50',
+    iconColor: 'text-purple-600',
+    pillBg: 'bg-purple-100/80',
+    pillText: 'text-purple-700',
+  },
+  {
+    key: 'Funcional',
+    label: 'Funcional',
+    icon: Zap,
+    border: 'border-rose-200/80',
+    activeBg: 'bg-rose-50/90',
+    activeBorder: 'border-rose-500',
+    iconBg: 'bg-rose-50',
+    iconColor: 'text-rose-500',
+    pillBg: 'bg-rose-100/80',
+    pillText: 'text-rose-700',
+  },
+  {
+    key: 'other',
+    label: 'Outras Atividades',
+    icon: PersonStanding,
+    border: 'border-gray-200',
+    activeBg: 'bg-gray-100/80',
+    activeBorder: 'border-gray-500',
+    iconBg: 'bg-gray-100',
+    iconColor: 'text-gray-600',
+    pillBg: 'bg-gray-200/80',
+    pillText: 'text-gray-700',
+  },
 ];
 
 const KNOWN_MODALITIES = ['Musculação', 'Natação', 'Corrida', 'Ciclismo', 'Funcional', 'CrossFit'];
@@ -419,73 +496,90 @@ export const TreinosPrescricao: React.FC<TreinosPrescricaoProps> = ({ userId }) 
         </button>
       </div>
 
-      {/* ── HERO BANNER VERDE ESCURO ──────────────────────────────── */}
-      <div
-        className="relative rounded-3xl overflow-hidden px-8 py-8"
-        style={{
-          background: 'linear-gradient(135deg, #064e3b 0%, #065f46 40%, #047857 70%, #059669 100%)',
-        }}
-      >
-        {/* Círculos decorativos de fundo */}
-        <div className="absolute top-0 right-0 w-56 h-56 rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, #34d399, transparent)', transform: 'translate(30%, -30%)' }} />
-        <div className="absolute bottom-0 left-1/3 w-40 h-40 rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, #6ee7b7, transparent)', transform: 'translateY(40%)' }} />
-
-        <div className="relative z-10 max-w-2xl space-y-3">
+      {/* ── HERO BANNER VERDE SUAVE ───────────────────────────────── */}
+      <div className="relative rounded-3xl overflow-hidden px-6 sm:px-8 py-7 bg-emerald-50/90 border border-emerald-100">
+        <div className="relative z-10 space-y-4">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 text-white text-[11px] font-bold px-3 py-1 rounded-full">
-            <span>🏋️</span>
+          <div className="inline-flex items-center gap-2 bg-emerald-100/90 text-emerald-800 text-xs font-bold px-3.5 py-1.5 rounded-full">
+            <span>🏆</span>
             <span>Nutrição Esportiva &amp; Performance</span>
           </div>
 
           {/* Título */}
-          <h1 className="text-2xl sm:text-3xl font-black text-white leading-tight">
-            Prescrição &amp; Acompanhamento de Treinos{' '}
-            <span className="text-2xl">🏆</span>
+          <h1 className="text-2xl sm:text-3xl font-black text-emerald-950 leading-tight">
+            Prescrição &amp; Acompanhamento de Treinos
           </h1>
 
           {/* Subtítulo */}
-          <p className="text-sm text-emerald-100/90 leading-relaxed max-w-lg">
-            Tenha total liberdade para criar e editar seus treinos: adicione exercícios, altere séries, reps, distâncias,
-            cargas e tempos de descanso em tempo real.
+          <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
+            Tenha liberdade para criar e editar seus treinos e acompanhar sua evolução.
           </p>
 
           {/* Botão CTA */}
           <button
             type="button"
             onClick={handleOpenNovoTreino}
-            className="inline-flex items-center gap-2 mt-1 px-5 py-2.5 bg-white/20 hover:bg-white/30 backdrop-blur-sm border border-white/40 text-white font-bold text-xs rounded-xl transition cursor-pointer"
+            className="w-full sm:w-auto min-w-[260px] inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm rounded-2xl shadow-sm transition cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-4 h-4" />
             Criar Nova Ficha de Treino
           </button>
         </div>
       </div>
 
       {/* ── FILTROS POR MODALIDADE ────────────────────────────────── */}
-      <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-        {MODALITY_FILTERS.map(({ key, label, icon: Icon }) => {
+      <div className="grid grid-cols-3 gap-3">
+        {MODALITY_FILTERS.map((filter) => {
+          const { key, label, icon: Icon, border, activeBg, activeBorder, iconBg, iconColor, pillBg, pillText } = filter;
           const count = countByModality(key);
           const isActive = activeFilter === key;
+          const isOther = key === 'other';
+
+          if (isOther) {
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setActiveFilter(key)}
+                className={`col-span-3 flex items-center justify-center gap-3 py-3.5 px-5 rounded-2xl border transition cursor-pointer ${
+                  isActive
+                    ? `${activeBg} border-2 ${activeBorder} shadow-sm`
+                    : `bg-white ${border} hover:bg-gray-50`
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${iconColor}`} />
+                <span className="text-sm font-bold text-slate-700">{label}</span>
+                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${pillBg} ${pillText}`}>
+                  {count}
+                </span>
+              </button>
+            );
+          }
+
           return (
             <button
               key={key}
               type="button"
               onClick={() => setActiveFilter(key)}
-              className={`flex flex-col items-center justify-center gap-1.5 p-3 rounded-2xl border transition cursor-pointer text-center ${
+              className={`flex flex-col items-center justify-center gap-2.5 py-4 px-3 rounded-2xl border transition cursor-pointer text-center ${
                 isActive
-                  ? 'bg-emerald-600 border-emerald-700 text-white shadow-md'
-                  : 'bg-white border-gray-200 text-gray-600 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700'
+                  ? `${activeBg} border-2 ${activeBorder} shadow-sm`
+                  : `bg-white ${border} hover:bg-gray-50/70`
               }`}
             >
-              <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${isActive ? 'bg-white/20' : 'bg-gray-100'}`}>
-                <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-gray-500'}`} />
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${iconBg}`}>
+                <Icon className={`w-5 h-5 ${iconColor}`} />
               </div>
-              <span className="text-[10px] font-black leading-tight">{label}</span>
-              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'}`}>
-                {count}
+              <span className={`text-xs font-bold leading-tight ${isActive && key === 'all' ? 'text-emerald-800' : 'text-slate-700'}`}>
+                {label}
               </span>
+              {key === 'all' ? (
+                <span className="text-base font-black text-emerald-900">{count}</span>
+              ) : (
+                <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${pillBg} ${pillText}`}>
+                  {count}
+                </span>
+              )}
             </button>
           );
         })}
